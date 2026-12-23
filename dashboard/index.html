@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voltage & current monitor</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f3f5f7;color:#213440;font-synthesis:none}*{box-sizing:border-box}body{margin:0}header{padding:22px max(20px,calc((100vw - 1320px)/2));background:#142f40;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-weight:600;font-size:17px;letter-spacing:-.2px}.brand small{display:block;color:#b3c7d3;font-weight:400;font-size:12px;margin-top:5px}.pill{display:flex;gap:9px;align-items:center;font-size:12px;white-space:nowrap}.dot{width:8px;height:8px;background:#9aabb3;border-radius:50%}.live .dot{background:#6fc9a5}main{max-width:1380px;padding:30px;margin:auto}h1{font-size:29px;letter-spacing:-.8px;font-weight:600;margin:0 0 7px}h2{font-size:17px;font-weight:600;margin:0 0 8px}p{margin:0;color:#697b86;font-size:14px;line-height:1.6}.top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}.notice{font-size:12px;line-height:1.6;color:#87662c;background:#fff9ed;border:1px solid #e9dcc1;border-radius:8px;padding:11px 15px;margin-bottom:22px}.channels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.currents-heading{margin:22px 0 14px}.channels.current-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:#fff;border:1px solid #dde5e9;border-radius:12px;padding:22px;min-width:0}.voltage-card{border-top:3px solid var(--phase)}.phase-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.phase{font-size:14px;font-weight:650;color:var(--phase)}.chip{font:11px ui-monospace,monospace;color:#748592}.reading{font-size:44px;letter-spacing:-1.6px;font-weight:600;line-height:1.2;margin:24px 0 10px;font-variant-numeric:tabular-nums}.unit{font-size:17px;letter-spacing:0;color:#7f909b;font-weight:400}.reading.fault{font-size:24px;letter-spacing:-.7px;color:#a34b36}.status{font-size:12px;line-height:1.5;min-height:36px;color:#6e808b}.status.good{color:#24765f}.status.warn{color:#936b27}.status.bad{color:#ad493b}.card-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #edf1f3;margin-top:15px;padding-top:15px;font-size:11px;color:#83919a}.card-stats b{display:block;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;color:#354c59;margin-top:5px}.scale-label{margin-top:14px;color:#8a969e;font-size:11px}.channel-foot{margin-top:9px;color:#929da5;font:10px ui-monospace,monospace}.below{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:18px;margin-top:20px}.chart-head{display:flex;justify-content:space-between;align-items:start;gap:16px}canvas{width:100%;height:280px;display:block;margin-top:24px}.axis{display:flex;justify-content:space-between;font-size:11px;color:#8c9aa4;gap:15px}.diagnostic{font-size:15px;font-weight:600;line-height:1.5;margin:19px 0 9px}.diagnostic.bad{color:#aa4d3b}.diagnostic.warn{color:#936b27}.diagnostic.good{color:#24765f}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:23px}.stats span{font-size:11px;color:#83909a}.stats b{display:block;margin-top:5px;font:14px ui-monospace,monospace;color:#354c59}.settings{margin-top:18px}.settings-grid{display:grid;grid-template-columns:1.2fr .8fr auto;gap:15px;align-items:end;margin-top:20px}label{display:block;font-size:12px;font-weight:550;color:#657983;margin-bottom:8px}select,input{font:inherit;font-size:13px;width:100%;min-width:0;padding:11px 12px;color:#2d4654;border:1px solid #d4dfe5;border-radius:7px;background:#fff}button{border:0;border-radius:7px;background:#223f51;color:#fff;padding:12px 17px;font:inherit;font-size:13px;cursor:pointer}button:disabled{opacity:.5;cursor:wait}select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #7cb8d4;outline-offset:2px}#activeChannel{min-width:210px}.small{font-size:12px;color:#81909a;line-height:1.6}.settings-message{font-size:12px;color:#52796c;margin-top:12px;min-height:19px}.network{background:#fff;border:1px solid #dde5e9;border-radius:10px;padding:17px 22px;margin-top:20px}summary{cursor:pointer;font-size:13px;font-weight:600}.network-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin:20px 0 13px}footer{display:flex;justify-content:space-between;gap:20px;color:#8696a1;font-size:11px;margin-top:24px}#port{font-family:ui-monospace,monospace}.alert{padding:15px 18px;background:#fff0ea;color:#90462c;border:1px solid #e5b9a4;border-radius:9px;margin-bottom:18px;font-size:13px;line-height:1.6}.legend{font-size:11px;color:#8595a0}.legend:before{content:"";display:inline-block;width:15px;height:3px;background:#167b88;margin-right:7px;vertical-align:middle}[hidden]{display:none!important}@media(max-width:1100px){.channels{grid-template-columns:repeat(2,minmax(0,1fr))}.reading{font-size:48px}}@media(max-width:750px){header{padding:20px;flex-wrap:wrap}main{padding:23px 16px}.top{align-items:start;flex-direction:column}.below,.settings-grid,.network-grid{grid-template-columns:1fr}.card{padding:20px}.chart-head{flex-wrap:wrap}footer{flex-direction:column;gap:8px}}@media(max-width:420px){.channels,.channels.current-grid{grid-template-columns:1fr}.reading{font-size:49px}h1{font-size:26px}}
+</style></head><body>
+<header><div class="brand">Voltage & current monitor<small>ESP32-S3 + MCP3208 · Wi-Fi telemetry</small></div><div class="pill" id="connection"><span class="dot"></span><span id="connectionText">Waiting for Wi-Fi readings</span></div></header>
+<main>
+<div class="top"><div><h1>Four voltages. Two currents.</h1><p>R/Y/B/G voltages · R/Y currents · 60 A / 1 V clamps</p></div><div><label for="activeChannel">Inspect waveform and settings</label><select id="activeChannel"><option value="0">R · CH0 / pin 1</option><option value="1">Y · CH1 / pin 2</option><option value="2">B · CH2 / pin 3</option><option value="3">G · CH3 / pin 4</option><option value="4">R current · CH4 / pin 5</option><option value="5">Y current · CH5 / pin 6</option></select></div></div>
+<div class="notice">Scaled voltage and current estimates require individual reference calibration. Software does not establish a mains rating. Disconnect all AC inputs before changing wiring or USB power.</div>
+<div id="globalAlert" class="alert" role="status" hidden></div>
+<div id="channelCards"></div>
+<div class="below"><section class="card"><div class="chart-head"><div><h2 id="waveTitle">R-channel ADC waveform</h2><p id="waveSubtitle">Relative to electronics GND · nominal 3.3 V reference</p></div><span class="legend">ADC signal</span></div><canvas id="wave" aria-label="Selected channel ADC waveform, 0 to 3.3 volts"></canvas><div class="axis"><span>0 ms</span><span>200 ms target window · sequential channel scans</span></div></section><section class="card"><h2 id="diagnosticTitle">R-channel diagnostics</h2><div id="signalStatus" class="diagnostic">Waiting for samples</div><p id="signalDetail">Wi-Fi readings will appear after the board connects.</p><div class="stats"><div><span>RAW MIN / MAX</span><b id="range">—</b></div><div><span>AC RMS COUNTS</span><b id="counts">—</b></div><div><span>LATE SCANS / OVERRUNS</span><b id="timing">—</b></div><div><span>MEAN SCAN OFFSET</span><b id="offset">—</b></div></div><p id="windowInfo" class="small" style="margin-top:21px">No measurement window</p></section></div>
+<section class="card settings"><h2 id="settingsTitle">R-channel scaling</h2><p id="scalingHint">Set the resistance actually installed on the selected voltage channel. Settings are saved separately in this browser.</p><form id="scalingForm"><div class="settings-grid"><div id="voltageScaling"><label for="series">Installed primary resistance</label><select id="series"><option value="500000">500 kΩ · five 100 kΩ resistors</option><option value="10000">10 kΩ · isolated low-voltage bench test</option></select></div><div id="currentScaling" hidden><label for="clampRating">Clamp transfer ratio</label><input id="clampRating" value="60 A / 1 V RMS · internal burden" readonly></div><div><label for="gain">Correction factor</label><input id="gain" type="number" min="0.01" max="100" step="0.00001" required value="1"></div><button type="submit" id="saveScaling">Save R scaling</button></div><div id="settingsMessage" class="settings-message" role="status"></div></form><p id="scalingFootnote" class="small" style="margin-top:10px">Default factor 1 uses nominal 3.3 V VREF, a 1:1 transformer ratio and a 220 Ω burden. A correction factor is a gain adjustment, not proof of accuracy. Rail, bias and timing faults suppress only the affected voltage estimate.</p></section>
+<details class="network" id="wifiSettings"><summary>Wi-Fi setup and connection</summary><p style="margin-top:12px">Your saved ESP32 Wi-Fi settings are reused. USB is needed only to change credentials or refresh the laptop telemetry address.</p><form id="wifiForm"><div class="network-grid"><div><label for="ssid">2.4 GHz network name</label><input id="ssid" autocomplete="off" required maxlength="32"></div><div><label for="wifiPassword">Network password</label><input id="wifiPassword" type="password" autocomplete="new-password" maxlength="63"></div><button id="wifiConnect" type="submit">Connect ESP32</button></div><div id="networkStatus" class="small" role="status">Waiting for the board</div></form></details>
+<footer><span id="port">Waiting for device IP</span><span>Voltage: pins 1–4 · Current: pins 5–6 · CH6–CH7 remain disabled</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const labels=['R','Y','B','G','R current','Y current'];
+const names=['R voltage','Y voltage','B voltage','G voltage','R current','Y current'];
+const colors=['#b7433b','#97751e','#326fbd','#267d67','#b7433b','#97751e'];
+const reference=3.3,burden=220,ampsPerVolt=60,channelCount=6;
+// With both clamps unplugged, 51 valid windows per input peaked below 3 RMS counts.
+const currentZeroCounts=4;
+const isCurrent=i=>i>=4;
+let selected=0,lastState=null,polling=false;
+const tracking=Array.from({length:channelCount},()=>({seq:null,uptime:null,at:0}));
+const profileKey='meter-4v2i-profiles-v4';
+function loadProfiles(){
+ let stored=null,old=[];try{stored=JSON.parse(localStorage.getItem(profileKey)||'null')}catch{}
+ try{old=JSON.parse(localStorage.getItem('four-voltage-profiles-v3')||'[]')}catch{}
+ const legacy=Number(localStorage.getItem('r-monitor-series'));
+ return labels.map((_,i)=>{
+  const p=Array.isArray(stored)?stored[i]:i<4&&Array.isArray(old)?old[i]:null;
+  const gain=p&&Number.isFinite(p.gain)&&p.gain>=.01&&p.gain<=100?p.gain:1;
+  return isCurrent(i)?{gain}:{series:p&&[10000,500000].includes(p.series)?p.series:i===0&&[10000,500000].includes(legacy)?legacy:500000,gain};
+ });
+}
+const profiles=loadProfiles();
+function card(label,i){return `<section class="card voltage-card" style="--phase:${colors[i]}" aria-label="${names[i]}"><div class="phase-head"><span class="phase">${isCurrent(i)?label:i===3?'G live–neutral':label+'–N'}</span><span class="chip">CH${i} · PIN ${i+1}</span></div><div class="reading" id="reading-${i}"><span id="input-${i}">—</span> <span class="unit" id="unit-${i}" hidden>${isCurrent(i)?'A':'V'}</span></div><div class="status" id="status-${i}">Waiting for samples</div><div class="card-stats"><div>ADC AC RMS<b id="rms-${i}">—</b></div><div>DC midpoint<b id="bias-${i}">—</b></div></div><div class="scale-label" id="scale-${i}"></div><div class="channel-foot" id="frame-${i}">No samples</div></section>`;}
+$('channelCards').innerHTML='<div class="channels">'+labels.slice(0,4).map((l,i)=>card(l,i)).join('')+'</div><div class="currents-heading"><h2>Two current readings</h2><p>60 A / 1 V clamps · internal burden · no external 22 Ω bank</p></div><div class="channels current-grid">'+labels.slice(4).map((l,i)=>card(l,i+4)).join('')+'</div>';
+function entries(data){if(Array.isArray(data?.channels))return data.channels;return labels.map((label,i)=>({channel:i,label,frame:i===0?data?.frame:null,live:i===0&&data?.live}));}
+function scaledReading(index,rms){const p=profiles[index];return rms*(isCurrent(index)?ampsPerVolt:p.series/burden)*p.gain;}
+function assess(entry,index){
+ const f=entry?.frame;
+ if(f&&(f.seq!==tracking[index].seq||f.uptime_ms!==tracking[index].uptime))tracking[index]={seq:f.seq,uptime:f.uptime_ms,at:performance.now()};
+ const fresh=Boolean(entry?.live&&f&&performance.now()-tracking[index].at<2000);
+ if(!fresh)return {fresh:false,frame:f,tone:'',status:f?'Data is stale':'Waiting for samples',detail:'No fresh Wi-Fi measurement for this input.'};
+ const bias=f.mean*reference/4096,rms=f.rms_counts*reference/4096,value=scaledReading(index,rms);
+ const rail=f.min<=16||f.max>=4079,biasOK=bias>=1.32&&bias<=1.98,timingOK=f.late_samples===0&&f.overruns===0;
+ const overrange=isCurrent(index)&&value>60;
+ const valid=!rail&&biasOK&&timingOK&&!overrange;
+ const belowCurrentFloor=valid&&isCurrent(index)&&f.rms_counts<=currentZeroCounts;
+ let status='AC variation detected',detail='Bias, ADC range and sampling checks passed. Verify the waveform and calibrate this input against an independent reference.',tone='good';
+ if(isCurrent(index)&&!biasOK){status='Check current-input bias';detail='The current-input midpoint is '+bias.toFixed(3)+' V; expected near 1.65 V. With inputs isolated, check that the clamp is plugged in, its return goes to VMID and no temporary GND link remains. Without the added 100 kΩ resistor from ADC to VMID, an unplugged clamp can leave this input floating.';tone='bad';}
+ else if(rail){status='ADC rail / communication fault';detail='Disconnect all inputs before checking this signal, VMID, ADC power, ground and SPI. The scaled reading is withheld.';tone='bad';}
+ else if(!biasOK){status='Check input bias';detail='The midpoint should be near 1.65 V. Isolate inputs before checking VMID and the sensor return. Current-input GND jumpers must be removed before a CT circuit is connected.';tone='bad';}
+ else if(!timingOK){status='Sampling timing interrupted';detail='The scaled reading is withheld for this sample window. Raw diagnostics remain visible.';tone='warn';}
+ else if(overrange){status='Above the clamp’s 60 A range';detail='The scaled estimate exceeds the clamp rating. Do not treat an out-of-range result as an accurate current reading.';tone='warn';}
+ else if(belowCurrentFloor){status='Below current display threshold';detail='The display shows 0 A at or below 4 ADC RMS counts (about 0.19 A at default gain). A small load can fall below this threshold. Check raw RMS and the waveform.';tone='warn';}
+ else if(!isCurrent(index)&&f.rms_counts<3){status='Low variation / noise level';detail='Small readings can be noise with no AC voltage input.';tone='warn';}
+ return {fresh:true,frame:f,bias,rms,value:belowCurrentFloor?0:value,valid,rail,biasOK,timingOK,overrange,status,detail,tone};
+}
+function render(data){
+ lastState=data;const list=entries(data);const results=labels.map((_,i)=>assess(list.find(e=>e.channel===i)||{channel:i},i));const liveCount=results.filter(r=>r.fresh).length;
+ $('connection').classList.toggle('live',liveCount===channelCount);
+ $('connectionText').textContent=data?.server_error?'Local server offline':liveCount?`${liveCount}/${channelCount} channels streaming`:data?.wifi_connected?'Wi-Fi joined · awaiting readings':'Waiting for Wi-Fi';
+ $('port').textContent=data?.device_ip?'ESP32 · '+data.device_ip+' · Wi-Fi':'Waiting for ESP32 Wi-Fi address';
+ if(!document.activeElement?.closest('#wifiForm'))$('networkStatus').textContent=data?.setup_message||data?.message||'Connect USB once for Wi-Fi setup';
+ for(let i=0;i<channelCount;i++){
+  const r=results[i],p=profiles[i];
+  $('scale-'+i).textContent=(isCurrent(i)?'60 A / 1 V clamp':`${p.series/1000} kΩ / 220 Ω`)+` · factor ${p.gain} · reference calibration required`;
+  $('reading-'+i).classList.toggle('fault',r.fresh&&!r.valid);$('unit-'+i).hidden=!r.fresh||!r.valid;
+  $('input-'+i).textContent=!r.fresh?'—':r.valid?r.value.toFixed(isCurrent(i)?3:2):isCurrent(i)&&!r.biasOK?'CHECK BIAS':r.rail?(isCurrent(i)?'CHECK RANGE':'ADC FAULT'):!r.biasOK?'ADC FAULT':!r.timingOK?'CHECK TIMING':'OVER RANGE';
+  $('status-'+i).className='status '+r.tone;$('status-'+i).textContent=r.status;
+  $('rms-'+i).textContent=r.fresh?(r.rms*1000).toFixed(2)+' mV':'—';$('bias-'+i).textContent=r.fresh?r.bias.toFixed(3)+' V':'—';
+  $('frame-'+i).textContent=r.fresh?'Window '+r.frame.seq:r.frame?'Latest window is stale':'No samples';
+ }
+ const faults=results.map((r,i)=>r.fresh&&!r.valid?names[i]:null).filter(Boolean);
+ $('globalAlert').hidden=!data?.server_error&&faults.length===0;
+ $('globalAlert').textContent=data?.server_error?data.message:faults.length?`Check ${faults.join(', ')}: invalid ADC range, bias, timing or sensor range. Other valid inputs continue to display. Isolate inputs before inspecting hardware.`:'';
+ const r=results[selected],name=names[selected];$('waveTitle').textContent=name+' · ADC waveform';$('diagnosticTitle').textContent=name+' diagnostics';
+ $('signalStatus').textContent=r.status;$('signalStatus').className='diagnostic '+r.tone;$('signalDetail').textContent=r.detail;
+ $('range').textContent=r.fresh?r.frame.min+' / '+r.frame.max:'—';$('counts').textContent=r.fresh?r.frame.rms_counts.toFixed(3):'—';$('timing').textContent=r.fresh?r.frame.late_samples+' / '+r.frame.overruns:'—';
+ $('offset').textContent=r.fresh?Number(r.frame.mean_scan_offset_us||0)+' µs':'—';
+ $('windowInfo').textContent=r.fresh?`Window ${r.frame.seq} · ${r.frame.samples} samples · ${(r.frame.duration_us/1000).toFixed(1)} ms · 2,000 samples/s per input target`:'No fresh sample window';
+ drawWave(r);
+}
+function drawWave(result){
+ const canvas=$('wave'),ratio=devicePixelRatio||1,width=canvas.clientWidth,height=canvas.clientHeight;canvas.width=width*ratio;canvas.height=height*ratio;
+ const c=canvas.getContext('2d');c.scale(ratio,ratio);const left=40,right=width-10,top=10,bottom=height-24,y=v=>bottom-v/3.3*(bottom-top);c.font='11px monospace';
+ for(const v of [0,.825,1.65,2.475,3.3]){c.strokeStyle='#edf1f3';c.beginPath();c.moveTo(left,y(v));c.lineTo(right,y(v));c.stroke();c.fillStyle='#8597a2';c.fillText(v.toFixed(2),0,y(v)+4);}
+ if(!result?.fresh){c.fillStyle='#8b9aa4';c.font='14px sans-serif';c.textAlign='center';c.fillText('Waiting for fresh '+names[selected]+' samples',width/2,height/2);return;}
+ c.strokeStyle='#a087b8';c.setLineDash([5,5]);c.beginPath();c.moveTo(left,y(result.bias));c.lineTo(right,y(result.bias));c.stroke();c.setLineDash([]);c.strokeStyle=colors[selected];c.lineWidth=1.8;c.beginPath();result.frame.wave.forEach((s,i)=>{const px=left+i/(result.frame.wave.length-1)*(right-left),py=y(s*reference/4096);i?c.lineTo(px,py):c.moveTo(px,py);});c.stroke();
+}
+function loadSettings(){
+ const p=profiles[selected],current=isCurrent(selected);$('settingsTitle').textContent=names[selected]+' scaling';$('saveScaling').textContent='Save '+names[selected]+' scaling';
+ $('voltageScaling').hidden=current;$('currentScaling').hidden=!current;if(!current)$('series').value=String(p.series);
+ $('gain').value=String(p.gain);$('settingsMessage').textContent='';
+ $('scalingHint').textContent=current?'This input uses a 60 A / 1 V RMS voltage-output clamp with an internal burden. Do not fit the old external 22 Ω burden bank.':'Set the resistance actually installed on this voltage channel. Settings are saved separately in this browser.';
+ $('scalingFootnote').textContent=current?'Above 4 ADC RMS counts, current = ADC AC RMS volts × 60 × correction factor. At or below 4 counts, the display shows 0 A. That threshold is about 0.19 A at factor 1. Calibrate each clamp against an independent reference.':'Default factor 1 uses nominal 3.3 V VREF, a 1:1 transformer ratio and a 220 Ω burden. Each input requires reference calibration. Rail, bias and timing faults suppress only the affected scaled reading.';
+}
+$('activeChannel').addEventListener('change',()=>{selected=Number($('activeChannel').value);loadSettings();if(lastState)render(lastState);});
+$('scalingForm').addEventListener('submit',e=>{
+ e.preventDefault();const gain=Number($('gain').value),series=Number($('series').value);
+ if(!Number.isFinite(gain)||gain<.01||gain>100||(!isCurrent(selected)&&![10000,500000].includes(series))){$('settingsMessage').textContent='Check the correction factor and input settings.';return;}
+ profiles[selected]=isCurrent(selected)?{gain}:{series,gain};localStorage.setItem(profileKey,JSON.stringify(profiles));
+ if(!isCurrent(selected)){localStorage.setItem('four-voltage-profiles-v3',JSON.stringify(profiles.slice(0,4)));if(selected===0)localStorage.setItem('r-monitor-series',String(series));}
+ $('settingsMessage').textContent=names[selected]+' scaling saved in this browser.';if(lastState)render(lastState);
+});
+$('wifiForm').addEventListener('submit',async e=>{e.preventDefault();$('wifiConnect').disabled=true;$('networkStatus').textContent='Sending settings to ESP32…';try{const response=await fetch('/api/wifi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ssid:$('ssid').value,password:$('wifiPassword').value}),signal:AbortSignal.timeout(5000)});const result=await response.json();if(!response.ok)throw Error(result.error||'Configuration failed');$('wifiPassword').value='';$('networkStatus').textContent=result.message;document.activeElement.blur();}catch(error){$('networkStatus').textContent=error.message;}finally{$('wifiConnect').disabled=false;}});
+async function poll(){if(polling)return;polling=true;try{const response=await fetch('/api/state',{cache:'no-store',signal:AbortSignal.timeout(1800)});if(!response.ok)throw Error('HTTP '+response.status);render(await response.json());}catch(error){render({live:false,server_error:true,message:'Local server unavailable. Restart the voltage/current monitor.'});}finally{polling=false;}}
+window.addEventListener('resize',()=>{if(lastState)render(lastState);});loadSettings();setInterval(poll,250);poll();
+</script></body></html>
